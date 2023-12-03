@@ -2,7 +2,7 @@
 
 [![codecov](https://codecov.io/gh/berkeley-eecs/seating/graph/badge.svg?token=0FJ178HK0N)](https://codecov.io/gh/berkeley-eecs/seating)
 
-One stop solution to manage and access exam seating assignments of all your courses, for staff and students.
+One stop solution to manage and access exam seating assignments of all your Berkeley courses, for course staff and students.
 
 ## Introduction
 
