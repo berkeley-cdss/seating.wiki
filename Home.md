@@ -21,6 +21,6 @@ The entire app is protected behind Canvas (bCourses) authentication and authoriz
 
 ## Get Started!
 
-- Course Staff: Please see [Staff Page](#for-course-staff)
+- Course Staff: Please see [Staff Page](wiki/for-course-staff)
 - Students:
 - Developers:
