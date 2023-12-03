@@ -12,8 +12,9 @@ Course staff can create, edit, and delete exams, rooms, students rosters and pre
 
 ## Features and Benefits
 
-- Ensures fair seating arrangements for all students taking the exam, while taking into account student preferences (e.g. lefty chair, dsp accomodation etc.)
-- Securely stores sensitive student and exam data abide by FERPA and other privacy laws, allowing only authorized staff to access the data.
-- Streamlines the administrative process by automating seat assignment, reducing the workload on staff and minimizing errors in seating allocation.
+- One stop platform to manage and access all course exams for both course staff and students.
+- Ensures fair seating arrangements for all students taking the exam, while taking into account student seating and room preferences (e.g. lefty chair, small room, dsp accomodation etc.)
+- Securely stores sensitive student and exam data, abiding by FERPA and other privacy laws, allowing only authorized staff to access the data.
+- Streamlines the administrative process by automating seat assignment and room allocation, reducing the workload on staff and minimizing human errors.
 - Allowing exam seating email notification and seating chart projection during the exam, smoothing the logistical processes for both students and staff.
 - Allows staff to easily identify cheaters during exams by seating location, minimizing the possibility of academic misconduct or cheating during exams.
