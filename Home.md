@@ -18,3 +18,9 @@ The entire app is protected behind Canvas (bCourses) authentication and authoriz
 - Streamlines the administrative process by automating seat assignment and room allocation, reducing the workload on staff and minimizing human errors.
 - Allowing exam seating email notification and seating chart projection during the exam, smoothing the logistical processes for both students and staff.
 - Allows staff to easily identify cheaters during exams by seating location, minimizing the possibility of academic misconduct or cheating during exams.
+
+## Get Started!
+
+- Course Staff: Please see [Staff Page](#for-course-staff)
+- Students:
+- Developers:
