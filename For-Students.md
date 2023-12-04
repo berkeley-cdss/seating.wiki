@@ -4,6 +4,10 @@ This guide aims to help student understand how to use this app to see your seat 
 
 ## Step 1: Login
 
+You should login through canvas to access your courses.
+
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/bae284fd-54a5-48af-bd5f-d1eb3d9eafb0)
+
 ## Step 2: Working with Offerings
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/2506ad37-f20e-4014-bf82-736af42638a3)
