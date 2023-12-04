@@ -1,14 +1,14 @@
 This section aims to give guidance to course staff and course instructors who are using this app to manage exams. You will learn about the basic and advanced features and some common workflows.
 
-## Quick Start (A Basic Workflow)
+# Basic Guide
 
-### Step 1: Logging in
+## Step 1: Logging in
 
 You will always need to login with your canvas credentials in order to access the app. This credential will determines your course staff identity and give you access to relevant courses to manage. You will manage all course you are staffing in this one single app!
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/bae284fd-54a5-48af-bd5f-d1eb3d9eafb0)
 
-### Step 2: Working with Course Offerings
+## Step 2: Working with Course Offerings
 
 After logging in you will be able to see a list of enrolled courses (we call it "course offerings"). Each row shows you a course start date and the course name. 
 
@@ -16,7 +16,7 @@ After logging in you will be able to see a list of enrolled courses (we call it 
 
 Click into any offering listed under "Staff Offerings" you want to work with to start managing exams for that offering.
 
-### Step 3: Working with Exams
+## Step 3: Working with Exams
 
 You will see a list of existing exams created for this offering, if other course staff have already logged in and created some. Click into any of them to start working with the exam.
 
@@ -34,7 +34,7 @@ After the exam is created, you can see it in the list.
 
 You can star or delete exams on this page too. Starring an exam won't do anything other than a visual effect. Sometimes you want to star an exam to denote that this exam is the most current one.
 
-### Step 4: Working with Rooms
+## Step 4: Working with Rooms
 
 After clicking into an exam, you will see a list of existing rooms already imported for this exam. They represent the actual rooms to be used.
 
@@ -56,7 +56,7 @@ Now, room should be imported.
 
 You can edit room information or delete room on this page too. Of course you can add more rooms by following the same procedure. The same room can also be added multiple times as long as they have a different start time.
 
-### Step 5: Working with Student Roster
+## Step 5: Working with Student Roster
 
 Now, you should import student roster to the app. Go to student page and see a list of students already imported by navigating from the top navigation bar.
 
@@ -76,7 +76,7 @@ You might see import errors. That is because canvas student roster sometimes has
 
 You can edit or delete student information on this page.
 
-### Step 6: Edit Student Preferences and Assigning Seats
+## Step 6: Edit Student Preferences and Assigning Seats
 
 As mentioned before, student roster could come from different sources (Google Sheets, csv upload, Canvas API Roster etc.) but they will be consolidated within the app itself. We encourage you to use the app data as the single source of truth. Remember, multiple imports of the same student will be merged.
 
@@ -96,7 +96,7 @@ You will see the updated student list. Keep editing until you finalize all stude
 
 A question to think about for course staff is how you would gather student preferences. You can ask students to fill out a google form and give them checkboxes, then read information from the google form and fill up their preference in the app manually, or somehow export to a google spreadsheet and import it to app (the app does support import google sheet information, but make sure they are in the correct format. For details please see next section). I have not tested any automatic workflow from google form to google spreadsheet yet.
 
-### Step 7: Assigning seats!
+## Step 7: Assigning seats!
 
 If you are now sure about your student and room data, click the "Assign" button (the checkbook icon) to start assigning seats. 
 
@@ -120,7 +120,7 @@ Now go back to student list and attempt assigning again. Now it works.
 
 Everybody has a seat now.
 
-### Step 8: Emailing Students
+## Step 8: Emailing Students
 
 You are done assigning! Now, you can click the "Email" button to bulk send out emails to students about their seat assignments.
 
@@ -140,68 +140,56 @@ Woohoo, we got the email :)
 
 Remember, you can always re-trigger email sending individually by clicking the email icon on the student row.
 
+## Step 9: Getting Seating Chart
+
+You can project the seating chart to the audience during the exam. Simply go to the respective room page.
+
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/b7626eeb-adde-4ea2-8395-25a448fc2bb0)
+
 Now you are done with the basic guide.
 
-## Advanced Topics
+# Advanced Topics
 
-### Importing Rooms or Student From Google Sheet/CSV
+## Importing From Google Sheet/CSV
 
-You could import students or rooms from a public google sheet or from uplo
+You could import students or rooms from a public google sheet or from uploading a csv file. Please note that the google sheet needs to be public. When you are creating your custom google sheet or csv file, you will need to be aware of the format of google sheet or csv file:
 
-### Importing Rooms
+After you prepared your sheet, simply enter google sheet url and tab name/upload the csv and import.
 
-- All Room data are entered from a Google Sheet. Thus, you will need login to Google to import rooms. You can only use Google Sheets that you have access to from your Google account.
-- There is a [master room sheet](https://drive.google.com/open?id=1cHKVheWv2JnHBorbtfZMW_3Sxj9VtGMmAUU2qGJ33-s) containing some commonly used exam rooms and seat information. This sheet is already hardcoded into the seating app. To import a room from the master sheet, simply select the room name from the checkbox menu.
-- You can also create your own sheet and type in the sheet url and tab to import a custom room. You may reference [rooms](https://drive.google.com/drive/u/1/folders/0B7ZiW-W5STesMG50eDgxNlJBZ1E) used in the past years.
-- On the import page, you can preview the seating chart for a room by specifying a room name, Google Sheets URL, and sheet name. Create the room when you're sure it's ready.
-- If you created your own room sheet because it previously did not exist, consider adding the sheet to the master sheet.
+### Student sheet format
 
-#### Google Sheets Format for Rooms
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/b68def84-c4ca-45a9-ada5-3e106810d138)
 
-- One row of the spreadsheet corresponds to one row.
-- The "Row" and "Seat" columns specify the name of a seat.
-- The "X" and "Y" are the coordinates in the seating chart. If "X" is left blank, it defaults to one space stage right (house left) to the previous seat. If "Y" is left blank, it defaults to the Y coordinate of the previous seat.
-- The remaining columns are arbitrary TRUE/FALSE "attributes", which can give labels to seats such as LEFTY, RIGHTY, AISLE, FRONT, or RESERVED. A blank value is interpreted as FALSE. Student preferences are given in terms of these labels, and are used to match students to seats.
+Regardless using Google sheet or csv file, the student sheet needs to have the following headers: `email` `name` `student id` `canvas id`. 
 
-#### Importing Students
+All remaining headers are treated as student preference values and are optional. For example if a student's `lefty` column is marked `true`, that means this student wants this LEFTY seats. If `false`, it means this student should avoid LEFTY seat. Leaving it empty means this attribute won't appear in student wants or avoids at all. A student who wants LEFTY will be assigned to a LEFTY seat in our assigning algorithm.
 
-- Student data can be imported from a Google Sheet. Thus, you will need login to Google to import students. You can only use Google Sheets that you have access to from your Google account.
-- To import students for an exam, create a Google spreadsheet with the columns "Name", "Student ID", "Email", and "Canvas ID". The remaining columns are arbitrary attributes (ex: LEFTY, RIGHTY, BROKEN) that express student preferences - check your room sheet for the available attributes.
-- For example, if a student has LEFTY=TRUE, they will be assigned a seat with the LEFTY attribute. If a student has LEFTY=FALSE, they will be assigned a seat without the LEFTY attribute. If a student's LEFTY attribute is blank, then they will could be assigned to either a LEFTY or non-LEFTY seat as if they don't care.
-- Student data can also be imported from Canvas Roster. Importing students this way results in all students from the roster being added to the database without any preferences/attributes. You can then manually add preferences/attributes to students.
-- Remember, data can come from different sources but must be consolidated within the app itself. Multiple imports of the same student will be merged according to their Canvas ID (other fields would be updated to the latest import, if they are different).
+Importing students this way has the benefit of importing their preferences as well so you don't need to manually edit them in app one by one.
 
-#### Reviewing Data, Assigning Seats
+### Room sheet format
 
-- After importing rooms and students, you might need to review data (especially student preferences) before assigning seats. If you see problems, just edit student datatable on the app. The workflow is pretty intuitive as it basically resembles a spreadsheet.
-- Any change of student preference attributes will make the student unassigned. You will need to reassign seats after making changes.
-- Assign students by clicking on the `assign` button. Only unassigned students will be assigned a seat.
-- You can mannually unassign students from the student table too.
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/8d62e157-5efe-41ed-9a64-5141998f88f8)
 
-#### Emailing students
+Regardless using Google sheet or csv file, the student sheet needs to have the following headers: `row` `seat` `x` `y`.
 
-In the emailing page, you should specify minimally sender's address and sender's signature. The signature is appended to the end of the email body. You can also specify additional text to be appended to the end of the email body (this is a good place to tell students what to do if they have concerns about their seating assignments). The email body is generated from a template. The template is a html file that you can edit. The template is located at `server/services/email/templates/assignment_inform_email.html` and its variables are automatically filled in.
+Each row in the room sheet represents a seat, the "row" and "seat" columns specify the name of a seat, for example, "row"=A and "seat"=1 then this seat is named "A1". The "x" and "y" are the coordinates in the seating chart. If "x" is left blank, it defaults to one space stage right (house left) to the previous seat. If "y" is left blank, it defaults to the Y coordinate of the previous seat.
 
-#### Get Roster Photos
+All remaining headers of the sheet are treated as seat attribute values and are optional. For example if a seat's `lefty` column is checked, then that means the seat is LEFTY, and vice versa. Blank values means false.
 
-(Under Construction; content might be outdated)
+The above describes adding "fixed seats" to a room, i.e., a seat with a fixed position and thus a name. We can also add "movable seats" to a room. Simply leave all `row` `seat` `x` `y` field blank, and only fill in the attributes. Such seat does not have name or position but still exist in a room and students might get assigned to it. Think about movable chairs in a room.
 
-To allow for roster photos to appear in the app, set the `PHOTO_DIRECTORY` env
-variable to a directory containing files at the path:
+Importing rooms from master sheet is essentially still importing room from a google sheet, but the course staff over the years have compiled a master sheet for common exam rooms which can be accessed [here](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA), and this url is hardcoded into the app already for convenience. If you mapped out a new room, consider contributing to the master room sheet.
 
-    {PHOTO_DIRECTORY}/{Course Offering}/{bCourses ID}.jpeg
+## Room Preferences
 
-The bCourses ID column is used to determine which photo to display for which
-student.
+Sometimes you have more than one room session and you want certain students to be only assigned to a particular session. For example, all DSP students should get to the DSP room.
 
-In the past, we've used the DownThemAll Firefox extension to grab all of our
-roster photos from bCourses. That extension no longer works in Firefox Quantum,
-so you can either use an old version of Firefox with support for legacy add-ins,
-or use the script `download_bcourses_photos.py` in this repo.
+This is possible. Simply edit student room wants and avoid to make sure the assigning algorithm only put them in certain rooms.
 
-#### During the exam
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/5066949b-9370-487b-8c64-89ce806091e9)
 
-(Under Construction; content might be outdated)
+## Movable Seats
 
-Staff can project the seating chart, and use the seating chart to identity
-cheaters.
+There are many cases where exact seating location does not matter and only which room to go to matters.
+
+
