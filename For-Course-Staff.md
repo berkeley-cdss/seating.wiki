@@ -190,6 +190,8 @@ This is possible. Simply edit student room wants and avoid to make sure the assi
 
 ## Movable Seats
 
-There are many cases where exact seating location does not matter and only which room to go to matters.
+There are many cases where exact seating location does not matter and only which room to go to matters. For example, you have a pretty small room with 10 or so seats and you just want to slot in 10 students and let the course staff on the spot to manage them.
+
+This is possible. For details refers to this [PR](https://github.com/berkeley-eecs/seating/pull/27)
 
 
