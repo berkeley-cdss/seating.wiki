@@ -173,7 +173,7 @@ We did not use `responses` library to stub out Canvas API as we are using the `c
 
 - Email
 
-We provide three ways to test the email feature.
+We provide three ways to test the email feature. For details see [here](https://github.com/berkeley-eecs/seating/pull/13).
 
 ## CI
 
