@@ -18,7 +18,7 @@ We are not using `virtualenv`.
 
 ```bash
 	python3 -m venv venv
-	source env/bin/activate
+	./venv/Scripts/activate
 ```
 
 ## Step 3: Install Dependencies
