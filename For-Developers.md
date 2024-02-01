@@ -13,8 +13,7 @@ Clone the repository and change directories into the repository.
 
 ## Step 2: Setup Virtual Environment
 
-Create and activate a virtual environment and activate it.
-We are not using `virtualenv`.
+Create and activate a virtual environment.
 
 ```bash
 	python3 -m venv venv
