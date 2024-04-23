@@ -171,9 +171,11 @@ Now you are done with the basic guide.
 
 ## Importing From Google Sheet/CSV
 
-You could import students or rooms from a public google sheet or from uploading a csv file. Please note that the google sheet needs to be public. When you are creating your custom google sheet or csv file, you will need to be aware of the format of google sheet or csv file:
+You could import students or rooms from a public google sheet or from uploading a csv file, or even from typing in some csv rows (suitable for small scale, i.e. adding 1 students). Please note that the google sheet needs to be public. 
 
-After you prepared your sheet, simply enter google sheet url and tab name/upload the csv and import.
+Google sheet or CSV all use the same format. When you are creating your custom google sheet or csv file, you will need to be aware of the format of google sheet or csv file:
+
+After you prepared your sheet, simply enter google sheet url and tab name/upload the csv and import. Or, if you are using csv, upload it to import.
 
 ### Student sheet format
 
@@ -181,7 +183,9 @@ After you prepared your sheet, simply enter google sheet url and tab name/upload
 
 Regardless using Google sheet or csv file, the student sheet needs to have the following headers: `email` `name` `student id` `canvas id`. 
 
-All remaining headers are treated as student preference values and are optional. For example if a student's `lefty` column is marked `true`, that means this student wants this LEFTY seats. If `false`, it means this student should avoid LEFTY seat. Leaving it empty means this attribute won't appear in student wants or avoids at all. A student who wants LEFTY will be assigned to a LEFTY seat in our assigning algorithm.
+All remaining headers are treated as student preference values and are optional (with a few reserved keywords: `['email', 'name', 'bcourses id', 'canvas id', 'student id', 'emailed', 'seat id', 'assignment', 'session name', 'room name', 'seat name', 'public seat url']`). 
+
+For example if a student's `lefty` column is marked `true`, that means this student wants this LEFTY seats. If `false`, it means this student should avoid LEFTY seat. Leaving it empty means this attribute won't appear in student wants or avoids at all. A student who wants LEFTY will be assigned to a LEFTY seat in our assigning algorithm. Preferences are case-insensitve.
 
 Importing students this way has the benefit of importing their preferences as well so you don't need to manually edit them in app one by one.
 
@@ -199,6 +203,36 @@ The above describes adding "fixed seats" to a room, i.e., a seat with a fixed po
 
 Importing rooms from master sheet is essentially still importing room from a google sheet, but the course staff over the years have compiled a master sheet for common exam rooms which can be accessed [here](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA), and this url is hardcoded into the app already for convenience. If you mapped out a new room, consider contributing to the master room sheet.
 
+## Import Strategy
+
+Students are uniquely identified by their canvas Id. If rows with the same Canvas Id show up multiple times during multiple imports and their information differ, the conflict must be resolved. Here are the possible strategies for resolving conflicts this app supports. You can configure these while importing students.
+
+- `Revalidate Existing Seat Assignments`
+	- `True`: Preferences might get updated after this import. choose `True` to revalidate the existing seat assignment (if any) against the new preferences. If not valid, assigment would be set to null.
+	- `False`: no revalidation. 
+- `Student Basic Info Update Import Strategy` / `Student Preference Update Import Strategy`
+	- `MERGE`: New values would be used if present, unless new value is blank or not provided, in which case old values are used.
+	- `OVERWRITE`: New values would be used. If blank, then the existing values would be nullified too.
+	- `IGNORE`: only old values are used.
+- `Seat Assignment Import Strategy`
+	- `IGNORE`: don't import seat assigment, even though it might be present in the import sheet.
+	- `FORCE`: always import seat assignment, ignoring any preferences, existing or updated.
+	- `REVALIDATE`: import the new seat assignment only if it conforms to the existing/updated preferences
+- `New Row Strategy`
+	- `APPEND`: append in new students
+	- `IGNORE`: don't append in new students that are not already existing
+- `Missing Row Strategy`
+	- `REMOVE`: renove students that are missing from the new sheet
+	- `IGNORE`: dont' renove students that are missing from the new sheet
+
+## Export
+
+The import and export of students in this app is fully symmetric, in the sense that there is no information loss if you export a student roster (with preferences configured and potentially even some seats assigned) and import it again.
+
+The exported sheet would have these columns: `['name', 'email', 'student id', 'canvas id', 'session name', 'seat name', 'emailed', 'room id', 'seat id', 'public seat url']` minimally, with any preferences being an additional column as specified in the import sheet format.
+
+The `session name` `seat name` `public seat url` are just for course staff to read.
+
 ## Room Preferences
 
 Sometimes you have more than one room session and you want certain students to be only assigned to a particular session. For example, all DSP students should get to the DSP room.
@@ -207,10 +241,11 @@ This is possible. Simply edit student room wants and avoid to make sure the assi
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/5066949b-9370-487b-8c64-89ce806091e9)
 
+If you are using CSV or Google Sheet to upload room preference, you can. However, you have to figure out the internal Id of a room. For example, if you want to set a student to avoid Evans 10, and you know Evans 10 has an internal ID of 23, then just add a `room:23` column and set it to `false` for that student row. Such a set up will be respected when importing and the app would figure out that this student wants to avoid Evans 10.
+
 ## Movable Seats
 
 There are many cases where exact seating location does not matter and only which room to go to matters. For example, you have a pretty small room with 10 or so seats and you just want to slot in 10 students and let the course staff on the spot to manage them.
 
 This is possible. For details refers to this [PR](https://github.com/berkeley-eecs/seating/pull/27).
-
 
