@@ -159,11 +159,13 @@ Woohoo, we got the email :)
 
 Remember, you can always re-trigger email sending individually by clicking the email icon on the student row.
 
-## Step 9: Getting Seating Chart
+## Step 9: Getting Seating Chart & Public Seat URL
 
 You can project the seating chart to the audience during the exam. Simply go to the respective room page.
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/b7626eeb-adde-4ea2-8395-25a448fc2bb0)
+
+Public single seat urls that are student-facing can be retrieved by exporting the student roster from the student page.
 
 Now you are done with the basic guide.
 
