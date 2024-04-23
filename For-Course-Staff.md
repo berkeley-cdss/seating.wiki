@@ -4,8 +4,6 @@ This section aims to give guidance to course staff and course instructors who ar
 
 ## Step 1: Logging in
 
-
-
 You will always need to login with your canvas credentials in order to access the app. This credential will determines your course staff identity and give you access to relevant courses to manage. You will manage all course you are staffing in this one single app!
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/e69f1a4b-7906-48de-99f1-bbce47346277)
@@ -19,6 +17,7 @@ After logging in you will be able to see a list of enrolled courses (we call it 
 
 If you don't see the "Staff Course Offerings" you are looking for, it means this tool has not been set up for that course yet. Click "Import Courses From Canvas" to set up a course to be used with the seating tool. You have to be a staff member of that course in Canvas (bCourses).
 
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/72bb4c7f-21d6-49a0-a04d-9dd5d5affe53)
 
 Click into any offering listed under "Staff Offerings" you want to work with to start managing exams for that offering.
 
@@ -26,39 +25,39 @@ Click into any offering listed under "Staff Offerings" you want to work with to 
 
 You will see a list of existing exams created for this offering, if other course staff have already logged in and created some. Click into any of them to start working with the exam.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/4a337cbc-0b77-4b44-b162-c28abd8ec369)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/6f4681ed-d064-4ff5-a4bf-722bce5f7b73)
 
-If nobody has created any exam under that course, the list is empty. If you want to create a new exam, click the "ADD EXAM" button. You will see a form. Simply type in relevant information and click "CREATE". 
+If nobody has created any exam under that course, the list will naturally be empty. If you want to create a new exam, click the "ADD EXAM" button. You will see a form. Simply type in relevant information and click "CREATE". 
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/92c78594-49cb-4aa1-9500-b0b6830bfc6c)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/7ff6e980-bffc-4b09-b16c-cba2f8584ff3)
 
 `name` of exam is a unique id used internally in the app, while `display_name` is what students see.
 
 After the exam is created, you can see it in the list.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/f8f326c6-c1bc-4713-91f1-1b09c750bb56)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/1beda94c-bdd4-465b-a26c-4994039c7b3c)
 
-You can star or delete exams on this page too. Starring an exam won't do anything other than a visual effect. Sometimes you want to star an exam to denote that this exam is the most current one.
+You can star or delete exams on this page too. Starring an exam won't do anything other than a visual effect. Sometimes you want to star an exam to denote that this exam is the most current one. There is one active exam per course at all time, and that row is highlighted yellow.
 
 ## Step 4: Working with Rooms
 
-After clicking into an exam, you will see a list of existing rooms already imported for this exam. They represent the actual rooms to be used.
+After clicking into an exam, you will see a list of existing rooms already imported for this exam. They represent the actual rooms in which students sit for this exam.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/c5016b2a-0ad6-4780-8179-e86cccd9435a)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/b87c493e-b9df-4be2-8135-5836b1a08d89)
 
 For our newly created exam, both list are empty. You will want to import rooms and students so you can start assigning seats. 
 
 Click the "ADD ROOMS" to import a room. There are multiple ways to import a room but for this guide, we will use the most common way, which is importing from the room master sheet.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/831ff033-e60b-488b-8c4b-c3744182c0a2)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/edd1892e-83e0-49f2-9f35-29e8e6761db8)
 
 Simply check the room you want to use for this exam, and type in the start time and duration (these are optional) for using this room, and click "IMPORT".
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/628c4b4b-2277-44ae-9702-9ee72e1df4a2)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/59becba7-eacf-4310-8cd7-3ef5b71fb6dd)
 
 Now, room should be imported.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/16bad89d-b5a4-4b5a-b4e0-9644f265e215)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/941240ad-70b3-473c-9027-212db021633a)
 
 You can edit room information or delete room on this page too. Of course you can add more rooms by following the same procedure. The same room can also be added multiple times as long as they have a different start time.
 
@@ -66,41 +65,55 @@ You can edit room information or delete room on this page too. Of course you can
 
 Now, you should import student roster to the app. Go to student page and see a list of students already imported by navigating from the top navigation bar.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/4d8d191c-9b3f-489a-877e-8ab2b62eb28d)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/a394e18f-8b0f-4299-90d4-3e947d0621c0)
 
 Most likely, for a newly created exam, no student has been imported yet. Please be aware that rooms and students for different exams are all independent, even for exams in the same course. This is because all the same set of students will take all exams of a course, and most likely different exams use different sets of rooms too.
 
 Click the add student icon (the little head) to import students. There are multiple ways to import students as well, but in this guide we will use the most common way - importing from canvas roster.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/4c370034-106d-455f-9705-0b0467a84107)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/e913d46d-8ce0-45f8-abc5-a9487f094b66)
+
+There are various import strategies to configure, but we just leave everything as default as we are = importing the first time. They will be more relevant if we import rosters multiple times and needs to resolve conflicts.
 
 Simply click "IMPORT". This pulls the student rosters from the canvas API and populate them into the app. It might take some time, and when it is finished you will be directed back to the student list page.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/b7e8bed0-c50c-4b2f-a3b3-bb3b64c22dca)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/c5ed457a-2e7c-4ddf-a515-8372647788a0)
 
-You might see import errors. That is because canvas student roster sometimes has insufficient information (a student without email or without name, for example). Make sure to check through the errors and make sure everybody who wants to take the exam is added.
+Now, all students are imported and show up in our application.
+
+You might see import errors. That is because canvas student roster sometimes has insufficient information (a student without email or without name, for example). If this happens you will be notified. Make sure to check through the errors and make sure everybody who wants to take the exam is added.
 
 You can edit or delete student information on this page.
 
 ## Step 6: Edit Student Preferences and Assigning Seats
 
-As mentioned before, student roster could come from different sources (Google Sheets, csv upload, Canvas API Roster etc.) but they will be consolidated within the app itself. We encourage you to use the app data as the single source of truth. Remember, multiple imports of the same student will be merged.
+As mentioned before, student roster could come from different sources (Google Sheets, csv upload, Canvas API Roster etc.) but they will be consolidated within the app itself. We encourage you to use the app data as the single source of truth.
 
-After importing student list, you may need to tweak student preferences (e.g. lefty, righty, front, back, etc.) in app to indicate specific preferences. Simply click the edit icon (the pen) on student roster page to do so.
+Students are uniquely identified by their canvas ID (bcourse ID). If the same students are imported multiple times with different info each time, the conflict must be resolved somehow. This tool allows various strategies to resolve conflict (merge, overwrite, ignore etc). For more information, read advanced topics below.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/7c4a7547-213a-4a83-8e93-6e69a5064b0d)
+Let's continue with our simple example. Now, after importing student list, you may need to tweak student preferences (e.g. lefty, righty, front, back, etc.) in app to indicate specific preferences. 
+
+First off, we will add a "Righty" prefernces to all students. Click the pen icon on top of the roster, check "Edit all" and put "Righty" for "New Wants".
 
 Wants and Avoids comes in comma-separated form. For example, if a student should avoid "righty" and "broken" seat, you should type in "righty,broken" in the "New Avoids" field.
 
 The room wants and room avoids present you a list of room this student should want or avoid. When you have multiple room sessions for an exam, you might want to force allocate certain students to a room - then this feature will be useful.
 
-When you are done editing, click "MAKE EDITS" to submit.
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/19ba060f-0894-41ce-a1a9-a165949ab478)
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/d1480098-985a-425b-900d-51413432d840)
+Click "MAKE EDITS" to submit.
 
-You will see the updated student list. Keep editing until you finalize all student preferences. 
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/e563d5c6-0b6e-4140-afb8-cc193549c27f)
 
-A question to think about for course staff is how you would gather student preferences. You can ask students to fill out a google form and give them checkboxes, then read information from the google form and fill up their preference in the app manually, or somehow export to a google spreadsheet and import it to app (the app does support import google sheet information, but make sure they are in the correct format. For details please see next section). I have not tested any automatic workflow from google form to google spreadsheet yet.
+Now all students wants "Righty" table. Then, we tweak a specific student to prefer "Lefty" and avoid "Hallway". Simply click the edit icon (the pen icon) on student row to do so. You will be directed to a similar edit page but this time you are only editing that one single student. Again, when you are done editing, click "MAKE EDITS" to submit.
+
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/a883242d-139a-4fdc-a0e5-ed2b0d4153d0)
+
+All changed will show up on the updated student list. Keep editing until you finalize all student preferences. 
+
+A question for course staff to think about is how you would gather student preferences. Assuming we don't have too many unique preferences here, you may want to ask students to fill out a google form and give them checkboxes, then read information from the google form submission and fill up their preference in our app manually. You don't have to edit one by one; the app supports bulk editing.
+
+If the scale is large, this app supports importing and exporting Google Sheet or CSV. For bulk editing student preferences, you may want to export the roster from app, make edits (manually, or by your in-house scripts, or whatever), and import again. Make sure they are in the correct format. For details please see the advanced topics.
 
 ## Step 7: Assigning seats!
 
@@ -110,7 +123,7 @@ If you are now sure about your student and room data, click the "Assign" button 
 
 Just click "ASSIGN" to assign seats.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/6fe8f880-3463-415d-8d5a-7c3a2ae00a3d)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/18a3fca9-c7b8-40ee-8e80-530cd96696ab)
 
 Oops. We see an error. This ususally means we don't have enough seats to fit certain student preference. Indeed, we have a student who wants LEFTY seat, but if we look into the room we have imported for this exam, there is no LEFTY seat at all!
 
@@ -118,11 +131,11 @@ Oops. We see an error. This ususally means we don't have enough seats to fit cer
 
 Every seat is RIGHTY. To resolve this issue, you probably need to discuss with the other staff to see if you could make an accomodation for this student. Either get a new room with LEFTY seats, or make a special arrangement for this one single student. In this guide, we will assume that the course staff is able to get another small room with LEFTY seat. We will import that room.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/01c25f7e-fbb5-44d4-95d4-bb23dfefe8e5)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/3c0ce1f3-fd23-4389-8cc1-f130d18b8334)
 
 Now go back to student list and attempt assigning again. Now it works.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/35bebd10-28ba-4148-83fa-1cbd6ec315c0)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/c2f286a6-c6a1-4a2f-b647-38b7f864631b)
 
 Everybody has a seat now.
 
