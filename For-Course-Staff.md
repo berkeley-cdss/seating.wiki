@@ -4,15 +4,21 @@ This section aims to give guidance to course staff and course instructors who ar
 
 ## Step 1: Logging in
 
+
+
 You will always need to login with your canvas credentials in order to access the app. This credential will determines your course staff identity and give you access to relevant courses to manage. You will manage all course you are staffing in this one single app!
 
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/e69f1a4b-7906-48de-99f1-bbce47346277)
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/bae284fd-54a5-48af-bd5f-d1eb3d9eafb0)
 
 ## Step 2: Working with Course Offerings
 
 After logging in you will be able to see a list of enrolled courses (we call it "course offerings"). Each row shows you a course start date and the course name. 
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/729418dd-1c1f-4b2e-8f6c-933e9498d835)
+![image](https://github.com/berkeley-eecs/seating/assets/82516689/3175adeb-4ca2-4921-8319-fd04617013f5)
+
+If you don't see the "Staff Course Offerings" you are looking for, it means this tool has not been set up for that course yet. Click "Import Courses From Canvas" to set up a course to be used with the seating tool. You have to be a staff member of that course in Canvas (bCourses).
+
 
 Click into any offering listed under "Staff Offerings" you want to work with to start managing exams for that offering.
 
