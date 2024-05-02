@@ -6,6 +6,8 @@
 
 One stop solution to manage and access exam seating assignments of all your Berkeley courses, for course staff and students.
 
+Check out our [presentation slidedeck](https://docs.google.com/presentation/d/1DMcr_h03K3gDNZg8xlpoyTirbKfsCFBnyxQ37vO4a8E) for Berkeley Teaching & Learning Conference 2024.
+
 ## Introduction
 
 The app allows you to manage all your course exams. As a course staff, you will be able to create, edit and delete exams, room, seats and student rosters, manage seating assignment, and email students about their assignments. As a student, you will be able to see your available assignments.
