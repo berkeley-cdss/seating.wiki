@@ -17,7 +17,17 @@ Create and activate a virtual environment.
 
 ```bash
 	python3 -m venv venv
+```
+To activate on Windows: 
+
+```bash
 	./venv/Scripts/activate
+```
+
+To activate on Mac:
+
+```bash
+	source venv/bin/activate
 ```
 
 ## Step 3: Install Dependencies
