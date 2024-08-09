@@ -38,6 +38,12 @@ Make sure you are in the virtual environment.
     pip install -r requirements-dev.txt
 ```
 
+`requirements.txt` includes `psycopg2` which may have trouble installing. You may run the below to address this.
+
+```bash
+    pip install psycopg2-binary
+```
+
 ## Step 4: Setup Environment Variables
 
 Copy the `.env.example` file to `.env` and fill in the environment variables.
