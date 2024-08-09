@@ -7,7 +7,7 @@ This is a guide for project developer and repository maintainer to set up enviro
 Clone the repository and change directories into the repository.
 
 ```bash
-	git clone git@github.com:berkeley-eecs/seating.git
+	git clone git@github.com:berkeley-cdss/seating.git
 	cd seating
 ```
 
