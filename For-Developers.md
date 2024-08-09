@@ -13,20 +13,18 @@ Clone the repository and change directories into the repository.
 
 ## Step 2: Setup Virtual Environment
 
-Create and activate a virtual environment.
+Create and activate a virtual environment. 
+
+Windows:
 
 ```bash
 	python3 -m venv venv
-```
-To activate on Windows: 
-
-```bash
 	./venv/Scripts/activate
 ```
-
-To activate on Mac:
+Mac:
 
 ```bash
+	python3 -m venv venv
 	source venv/bin/activate
 ```
 
