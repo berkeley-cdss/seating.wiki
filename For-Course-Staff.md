@@ -1,6 +1,6 @@
 This section aims to give guidance to course staff and course instructors who are using this app to manage exams. You will learn about the basic and advanced features and some common workflows.
 
-If you are looking to update/view classroom layouts: [Seating Spreadsheet](https://github.com/berkeley-eecs/seating) -- requires UC Berkeley login
+If you are looking to update/view classroom layouts: [Seating Spreadsheet](https://github.com/berkeley-eecs/seating) (requires UC Berkeley login)
 
 # Basic Guide
 
