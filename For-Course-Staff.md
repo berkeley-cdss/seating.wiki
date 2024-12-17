@@ -1,6 +1,6 @@
 This section aims to give guidance to course staff and course instructors who are using this app to manage exams. You will learn about the basic and advanced features and some common workflows.
 
-If you are looking to view/update classroom layouts: [Seating Spreadsheet](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA/edit?usp=sharing){: target="\_blank"} (requires UC Berkeley login)
+If you are looking to view/update classroom layouts: [Seating Spreadsheet](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA/edit?usp=sharing) (requires UC Berkeley login)
 
 # Basic Guide
 
