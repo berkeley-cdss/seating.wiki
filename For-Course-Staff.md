@@ -105,9 +105,7 @@ The room wants and room avoids present you a list of room this student should wa
 
 Click "MAKE EDITS" to submit.
 
-![image](https://github.com/berkeley-eecs/seating/assets/82516689/e563d5c6-0b6e-4140-afb8-cc193549c27f)
-
-Now all students wants "Righty" table. Then, we tweak a specific student to prefer "Lefty" and avoid "Hallway". Simply click the edit icon (the pen icon) on student row to do so. You will be directed to a similar edit page but this time you are only editing that one single student. Again, when you are done editing, click "MAKE EDITS" to submit.
+In the current view, you should see that all students (incorrectly) want the "Righty" table. Then, we tweak a specific student to prefer "Lefty" and avoid "Hallway". Simply click the edit icon (the pen icon) on student row to do so. You will be directed to a similar edit page but this time you are only editing that one single student. Again, when you are done editing, click "MAKE EDITS" to submit.
 
 ![image](https://github.com/berkeley-eecs/seating/assets/82516689/a883242d-139a-4fdc-a0e5-ed2b0d4153d0)
 
