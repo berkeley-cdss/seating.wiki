@@ -115,6 +115,8 @@ A question for course staff to think about is how you would gather student prefe
 
 If the scale is large, this app supports importing and exporting Google Sheet or CSV. For bulk editing student preferences, you may want to export the roster from app, make edits (manually, or by your in-house scripts, or whatever), and import again. Make sure they are in the correct format. For details please see the advanced topics.
 
+**If you're attempting to assign alternate seating, be sure to assign the appropriate alternate seating preference to every student.** The preference is named exactly as it is on the Rooms Google Sheet.
+
 ## Step 7: Assigning seats!
 
 If you are now sure about your student and room data, click the "Assign" button (the checkbook icon) to start assigning seats. 
