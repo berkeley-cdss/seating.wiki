@@ -143,6 +143,8 @@ Everybody has a seat now.
 
 ## Step 8: Emailing Students
 
+> [!WARNING] The email feature of the seating tool is [known to be buggy](https://github.com/berkeley-cdss/seating/issues/86). Therefore, we recommend using [YAMM](https://yamm.com/) as a workaround until this issue is fixed. To do this, you should export the roster for your course with their assigned seats from the seating tool as a CSV, upload that CSV to Google Sheets, and then connect YAMM to that Google Sheet to send your emails.
+
 You are done assigning! Now, you can click the "Email" button to bulk send out emails to students about their seat assignments.
 
 Minimally, you need to put in a sender's address. It is recommended to also cc all email to an instructor/admin inbox so that you know which emails are sent.
