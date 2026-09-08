@@ -29,3 +29,4 @@ The entire app is protected behind Canvas (bCourses) authentication and authoriz
 - If you are a developer or maintainer that works with this app, see [here](wiki/for-developers).
 - If you are a student, see [here](wiki/for-students).
 - To preview a room spreadsheet or build a new seating layout, see [Seating Layout Preview](Seating-Layout-Preview).
+- For an audit of the Wheeler 150 room tabs against the official floor plan, see [Wheeler 150 Room Layouts](Wheeler-150-Room-Layouts).
