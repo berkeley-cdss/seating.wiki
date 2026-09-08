@@ -6,8 +6,9 @@ it. Nothing on this page is saved to an exam.
 
 ## Loading a room
 
-Export one room tab of the master room sheet as CSV and upload it, or paste the header row and seat
-rows. **Load example** fills the box with rows A–B of Soda 306.
+Either upload one room tab of the master room sheet, or select the range in the sheet and paste it
+straight in — columns may be separated by commas or tabs. **Load example** fills the box with rows
+A–B of Soda 306.
 
 The format is the one the room import already accepts: `row` and `seat` name the seat (`A` + `1` →
 `A1`), optional `x`/`y` move where it is drawn, a blank `row`/`seat` with a `count` describes movable
