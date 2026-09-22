@@ -1,11 +1,16 @@
 # Wheeler 150 — Room Layouts
 
-An audit of every Wheeler 150 (WHLR 150) room tab in the **2026 Exam Rooms master sheet**, checked
-against the official architectural floor plan for the room.
+An audit of every Wheeler 150 (WHLR 150) room definition across the **2026 Exam Rooms master sheet**
+and the **CS61BC Exam Rooms master sheet**, checked against the official architectural floor plan for
+the room.
 
-**In one line:** all five tabs describe the same 739 seats in the same order and all of them match
-the floor plan; they differ only in seat numbering, row labelling, a handful of flags, and which
-layouts they offer.
+**In one line:** all six definitions describe the same 739 seats in the same order and all of them
+match the floor plan; they differ only in seat numbering, row labelling, a handful of flags, and
+which layouts they offer.
+
+> **Recommendation: standardise on `D100 150 WHLR`**, renamed `WHLR 150`, and retire the other five.
+> See [Recommendation](#recommendation) for why, and for the four things that need checking in the
+> room before it is adopted.
 
 > Vocabulary on this page follows [Seating Layout Preview](Seating-Layout-Preview): a **room tab** is
 > one sheet of the master room spreadsheet, a **seat attribute** is a column the app recognises
@@ -14,74 +19,185 @@ layouts they offer.
 
 ## Contents
 
-- [The five room tabs](#the-five-room-tabs)
+- [Recommendation](#recommendation)
+- [The six room definitions](#the-six-room-definitions)
 - [What differs between them](#what-differs-between-them)
+- [Seat numbering, side by side](#seat-numbering-side-by-side)
 - [The layouts inside them](#the-layouts-inside-them)
-- [Where the tabs disagree about a seat](#where-the-tabs-disagree-about-a-seat)
+- [Where the definitions disagree about a seat](#where-the-definitions-disagree-about-a-seat)
 - [Capacity: 744, 739 and 730](#capacity-744-739-and-730)
 - [Checking against the official floor plan](#checking-against-the-official-floor-plan)
+- [Room label standardisation](#room-label-standardisation)
 - [Downloads](#downloads)
 - [Housekeeping for whoever maintains the master sheet](#housekeeping-for-whoever-maintains-the-master-sheet)
 - [Method and reproducibility](#method-and-reproducibility)
 - [Conversation log](#conversation-log)
 
-## The five room tabs
+## Recommendation
 
-The master sheet has five tabs for this room:
+**Use `D100 150 WHLR`. Rename it `WHLR 150` and retire the other five.**
 
-| Tab | Intent |
-| --- | --- |
-| `DO NOT USE 150 WHLR` | the retired generic definition |
-| `D100 150 WHLR` | the current generic / Data 100 definition |
-| `CS61C 150 WHLR` | CS 61C fork, carrying per-exam layouts |
-| `61A 150 WHLR` | CS 61A fork |
-| `61AMT2150 WHLR` | CS 61A Midterm 2 fork |
+It is the only definition that gets all four of these right at once: real Wheeler seat numbers, 20
+plain row labels, a course-neutral name, and `front`/`back` flags that follow a rule rather than
+stopping halfway. It also lives in the 2026 master, which is the workbook actually being maintained —
+its cell comments carry room checks through November 2025, while the CS61BC master's newest note is
+from March 2024.
 
-![The five Wheeler 150 room tabs](images/whlr150_layouts_overview.png)
+**On "this was last edited this year":** nothing inside either workbook supports that. The CS61BC
+master's `Editing Index` dates *150 Wheeler* to **2024-05-03** (junyangw@); the 2026 master dates it
+to 2022-09-11 (d.pan@); no cell in either file carries a 2026 date. More to the point, recency
+carries no information here — the CS61BC `WHLR 150` tab and the 2026 master's `CS61C 150 WHLR` tab
+are **identical except for a single cell** (seat A107's `Table` flag), right down to byte-identical
+cell comments. Whichever was saved last, the saving changed essentially nothing. If you have Google
+Sheets revision history showing a 2026 edit, that would be worth seeing — it is not visible in an
+export.
 
-All five contain **exactly 739 seat rows in exactly the same order**: the same 20 row letters and the
+Why not the CS 61C / 61BC map, despite it carrying the most layouts:
+
+- Its `front` flag is **half-finished** — row A, then 10 of row B's 18 seats, then 11 of row C's 33,
+  with no rule behind the cut. The other four definitions mark rows A and B and stop. The sheet
+  itself admits this: there is a **`TODO: revisit all`** comment sitting on both the `Front` and
+  `Back` column headers, and a `Last verified: 2021-12-10` note on the tab.
+- It reserves the whole of row A (9 seats) with nothing recorded about why.
+- Five of its ten layout columns are exact duplicates of each other (`Alt3` = `AlternateSeating3_61CFA24MT`
+  = `CS61C_SP26_ALT3`; `CS61C_SU25_ALT2` = `CS61C_SP26_MT`), and four more are pinned to specific past
+  terms — FA24, SU25, SP26.
+- `Incomplete` (60 seats) and `47C` (2 seats) are undocumented.
+- It now exists as two copies that have already drifted apart by one cell. That is exactly the failure
+  mode six parallel definitions produce.
+
+None of that is a reason to lose its layouts. Because all six definitions list the same 739 seats in
+the same order, **61C's exam layouts are just columns and can be pasted onto the canonical tab
+unchanged.** That is the migration: one room, many layout columns.
+
+Before adopting, four things need a human with eyes on the room:
+
+1. **Row A's accessible positions.** The floor plan shows five wheelchair callouts plus a table along
+   the front arc. `D100` flags two seats there (`A0`, `A108`). Every definition under-models this.
+2. **The back-right table numbers.** `D100` and `61AMT2` number that group `R11, R13, R15, R17`;
+   `CS61C` and `61BC` number it `R11, R13, R15, R19` and skip 17 entirely. One of them is wrong about
+   what is painted on the chairs.
+3. **Row A's first seat.** `D100`/`CS61C`/`61BC` call it `0`, `61AMT2` calls it `110`, the two
+   sequential definitions call it `1`.
+4. **`D100`'s reserved seats** — `A103`–`A109` plus `C9`. Document the reason or drop the flag.
+
+Then decide whether `back` should mean all of row R (the 61C reading) or 25 of its 34 seats (everyone
+else's), and rename the two general layouts to `alt-seating-columns` / `alt-seating-diagonal` per the
+`DIRECTIONS` tab.
+
+## The six room definitions
+
+Five live in the 2026 master; the sixth is the `WHLR 150` tab of `CS61BC_Exam_Rooms_Master.xlsx`.
+
+| Definition | Where | Intent |
+| --- | --- | --- |
+| `DO NOT USE 150 WHLR` | 2026 master | the retired generic definition |
+| `D100 150 WHLR` | 2026 master | the current generic / Data 100 definition |
+| `CS61C 150 WHLR` | 2026 master | CS 61C fork, carrying per-exam layouts |
+| `61A 150 WHLR` | 2026 master | CS 61A fork |
+| `61AMT2150 WHLR` | 2026 master | CS 61A Midterm 2 fork |
+| `WHLR 150` | CS61BC master | CS 61B/61C's copy — a clone of `CS61C 150 WHLR` |
+
+The CS61BC file is labelled 61B/C, and its Wheeler tab carries only `CS61C_*` layout columns; there
+is no 61A-specific content in it.
+
+![The five Wheeler 150 room tabs in the 2026 master](images/whlr150_layouts_overview.png)
+
+All six contain **exactly 739 seat rows in exactly the same order**: the same 20 row letters and the
 same per-row counts (A=9, B=18, C=33 … J=48 … R=34, S=10, T=10). Each imports through the app's
 `prepare_seat()` with no validation error and produces 739 fixed seats and 0 movable seats.
 
-Because the ordering is identical, any seat can be compared across tabs position by position — which
-is what the *Seat comparison* sheet in the [downloadable workbook](#downloads) does.
+Because the ordering is identical, any seat can be compared across definitions position by position —
+which is what the *Seat comparison* sheet in the [downloadable workbook](#downloads) does. Counting
+flag-by-flag differences that way:
+
+| vs the CS61BC `WHLR 150` | differing seat flags |
+| --- | --- |
+| `CS61C 150 WHLR` | **1** — seat A107's `Table` |
+| `DO NOT USE 150 WHLR` | 55 |
+| `D100 150 WHLR` | 56 |
+| `61A 150 WHLR` | 68 |
+| `61AMT2150 WHLR` | 70 |
 
 ## What differs between them
 
-| | DO NOT USE | D100 | CS61C | 61A | 61AMT2 |
-| --- | --- | --- | --- | --- | --- |
-| Seat rows | 739 | 739 | 739 | 739 | 739 |
-| Row labels | 20 | 20 | **56** | 20 | 20 |
-| Seat numbering | sequential `A1…A9` | Wheeler `A0/A109…A102` | Wheeler | sequential `A1…A9` | Wheeler `A110…A102` |
-| Aisle gap in the drawn grid | 2.0 | 6.0 | 6.0 | 2.0 | 2.5 + fractional |
-| `lefty` | 74 | 74 | 81 | 73 | 69 |
-| `table` | 12 | 12 | 10 | 11 | 13 |
-| `reserved` | 7 | 8 | 9 | **27** | **0** |
-| `broken` | 0 | 0 | 1 | 0 | 2 |
-| Layout columns | 3 | 3 | 10 | 4 | 3 |
+| | DO NOT USE | D100 | CS61C | 61A | 61AMT2 | 61BC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seat rows | 739 | 739 | 739 | 739 | 739 | 739 |
+| Row labels | 20 | 20 | **56** | 20 | 20 | **56** |
+| Seat numbering | sequential `A1…A9` | Wheeler `A0/A109…A102` | Wheeler | sequential `A1…A9` | Wheeler `A110…A102` | Wheeler |
+| Aisle gap in the drawn grid | 2.0 | 6.0 | 6.0 | 2.0 | 2.5 + fractional | 6.0 |
+| `lefty` | 74 | 74 | 81 | 73 | 69 | 81 |
+| `table` | 12 | 12 | 10 | 11 | 13 | **9** |
+| `reserved` | 7 | 8 | 9 | **27** | **0** | 9 |
+| `broken` | 0 | 0 | 1 | 0 | 2 | 1 |
+| `front` | 27 | 27 | **30** | 27 | 27 | **30** |
+| `back` | 45 | 45 | **54** | 45 | 45 | **54** |
+| Layout columns | 3 | 3 | 10 | 4 | 3 | 10 |
+| Assignable (− reserved, − broken) | 732 | 731 | 729 | 712 | **737** | 729 |
 
 **1. Seat numbering.** `DO NOT USE` and `61A` number each row sequentially 1..N straight across all
-three seating blocks. The other three use the real Wheeler numbers — left block even and descending,
+three seating blocks. The other four use the real Wheeler numbers — left block even and descending,
 centre 101–116, right block odd and ascending. A student told "seat B10" ends up in a different chair
 depending on which tab was imported.
 
-**2. `CS61C` splits every row into three.** It appends zero-width non-joiners (`U+200C`) to the row
+**2. `CS61C` and `61BC` split every row into three.** It appends zero-width non-joiners (`U+200C`) to the row
 letter — `B`, `B‌`, `B‌‌` — so the app treats left, centre and right as three separate rows. That
 gives 56 row labels instead of 20, and it puts invisible characters inside seat names such as
-`B‌10`, which will not string-match `B10` anywhere outside the app.
+`B‌10`, which will not string-match `B10` anywhere outside the app. This is a presentation hack to
+get the app to draw the three blocks separately, and is being fixed separately — it is not counted
+against the 61C map in the [recommendation](#recommendation).
 
 **3. Geometry.** `x`/`y` are mostly not stored; the app derives them on import (`y` steps on each row
 change, `x` steps within a row, and an `X`/`Y` cell overrides the running value from that seat on).
-`D100` and `CS61C` leave a 6-unit gap at each aisle, `DO NOT USE` and `61A` leave 2, and `61AMT2`
-uses fractional `x` so the shorter rows stretch across the full centre span instead of sitting half a
-seat off.
+`D100`, `CS61C` and `61BC` leave a 6-unit gap at each aisle, `DO NOT USE` and `61A` leave 2, and
+`61AMT2` uses fractional `x` so the shorter rows stretch across the full centre span instead of
+sitting half a seat off.
 
 **4. Flags.** `61A` reserves the whole of rows A and B (27 seats). `61AMT2` reserves nothing and
 marks 2 seats broken.
 
+**5. `front` and `back` split two ways.** Four definitions mark `front` as exactly rows A and B, and
+`back` as 25 of row R plus all of S and T. `CS61C` and `61BC` mark `front` as row A plus 10 of row
+B's 18 and 11 of row C's 33 — a cut with no rule behind it — and `back` as the whole of rows R, S
+and T. Both of those columns carry a literal **`TODO: revisit all`** comment in the sheet.
+
+## Seat numbering, side by side
+
+This is the difference a student actually feels, so it is worth seeing directly. Each run of seats is
+labelled with the seat number at each of its ends.
+
+![Wheeler 150 seat numbering across the six definitions](images/whlr150_seat_numbering.png)
+
+Row H, which is full width, shows the two schemes cleanly:
+
+| Definition | block 1 | block 2 | block 3 |
+| --- | --- | --- | --- |
+| `DO NOT USE 150 WHLR` | 1–15 | 16–31 | 32–47 |
+| `61A 150 WHLR` | 1–15 | 16–31 | 32–47 |
+| `D100 150 WHLR` | 30–2 | 116–101 | 1–31 |
+| `CS61C 150 WHLR` | 30–2 | 116–101 | 1–31 |
+| `61AMT2150 WHLR` | 30–2 | 116–101 | 1–31 |
+| `WHLR 150` (61BC) | 30–2 | 116–101 | 1–31 |
+
+The four Wheeler-numbered definitions agree everywhere except two places, and both are at accessible
+positions:
+
+| | `D100` | `CS61C` / `61BC` | `61AMT2` | sequential pair |
+| --- | --- | --- | --- | --- |
+| Row A, centre block | `0` … `102` | `0` … `102` | **`110`** … `102` | `1` … `9` |
+| Row R, block 3 | `1` … **`17`** | `1` … **`19`** (17 skipped) | `1` … `17` | `33` … `41` |
+
+Row R block 3 is the back-right table group — the four desks the floor plan shows with two ADA
+callouts. `D100` calls them `R11, R13, R15, R17`; the 61C lineage calls them `R11, R13, R15, R19`.
+Somebody needs to read the numbers off the chairs.
+
 ## The layouts inside them
 
-![Every seating pattern defined across the five room tabs](images/whlr150_layouts_gallery.png)
+![Every distinct seating pattern across the Wheeler 150 definitions](images/whlr150_layouts_gallery.png)
+
+*Drawn from the five tabs in the 2026 master. The CS61BC copy adds no new pattern — its ten layout
+columns are identical to `CS61C 150 WHLR`'s.*
 
 | Tab | Layout columns | Seats |
 | --- | --- | --- |
@@ -90,6 +206,7 @@ marks 2 seats broken.
 | `61A` | `AlternateSeating` / `AlternateSeating1` / `2/3 Seating` / `150Wheeler` | 348 / 348 / 498 / 739 |
 | `61AMT2` | `AlternateSeating` / `2/3 Seating` / `150Wheeler` | **386** / 497 / 738 |
 | `CS61C` | `Alt2` / `Alt3` / `AlternateSeating2_61CFA24MT` / `AlternateSeating3_61CFA24MT` / `CS61C_SP26_ALT3` / `CS61C_SU25_ALT2` / `CS61C_SP26_MT` / `WHLR 150` / `Incomplete` / `47C` | 339 / 251 / 379 / 251 / 251 / 380 / 380 / 739 / 60 / 2 |
+| `61BC` | the same ten columns as `CS61C` | identical |
 
 Several of these are duplicates of each other:
 
@@ -120,13 +237,15 @@ as a layout containing zero seats, and its `Incomplete` (60 seats) and `47C` (2 
 ad-hoc markers rather than seating plans. `CS61C` is also the only Wheeler tab with no `WalkingRow`
 column at all.
 
-## Where the tabs disagree about a seat
+## Where the definitions disagree about a seat
 
-![Where the five tabs disagree about the same physical seat](images/whlr150_disagreements.png)
+![Where the six definitions disagree about the same physical seat](images/whlr150_disagreements.png)
 
-Aligning the five tabs seat by seat, only 47 of the 739 positions are flagged differently anywhere:
+Aligning all six seat by seat, 47 of the 739 positions carry a different `reserved`, `table`, `lefty`
+or `broken` flag in at least one definition (64 if `front`, `back`, `aisle` and `righty` are included
+— those extras are almost entirely the 61C lineage's `front`/`back` split described above):
 
-| Attribute | All five agree | Only some tabs flag it |
+| Attribute | All six agree | Only some flag it |
 | --- | --- | --- |
 | `reserved` | 0 | 28 |
 | `table` | 9 | 5 |
@@ -136,6 +255,10 @@ Aligning the five tabs seat by seat, only 47 of the 739 positions are flagged di
 The `reserved` column is where they part company hardest, and it is almost entirely `61A` reserving
 rows A and B. Note that the app treats `reserved` as an ordinary attribute — it does **not** exclude
 those seats from assignment. It only matters if a student's preferences say to avoid it.
+
+The nine `table` seats all six agree on are the first seat of row A plus the eight back-corner desks.
+The CS61BC `WHLR 150` flags **exactly those nine and nothing else** — the tidiest `table` column of
+the six, but also the one that models the front-of-room accessible positions least.
 
 ## Capacity: 744, 739 and 730
 
@@ -149,24 +272,24 @@ The room-contents card on the official plan reads:
   1 instructor stool / table / podium
 ```
 
-So **all five tabs tie at 739 seats and all five are 5 short of 744**, and the 5 missing seats are
+So **all six tie at 739 seats and all six are 5 short of 744**, and the 5 missing seats are
 precisely the companion stacking chairs, which no tab models. No tab is "closer" than another on raw
 count.
 
 Ranked instead by seats a proctor would actually hand out — excluding `reserved` and `broken`, which
 is a convention rather than something the app enforces:
 
-| Tab | Seat rows | Reserved | Broken | Assignable | Gap vs 744 |
+| Definition | Seat rows | Reserved | Broken | Assignable | Gap vs 744 |
 | --- | --- | --- | --- | --- | --- |
 | `61AMT2150 WHLR` | 739 | 0 | 2 | **737** | −7 |
 | `DO NOT USE 150 WHLR` | 739 | 7 | 0 | 732 | −12 |
 | `D100 150 WHLR` | 739 | 8 | 0 | 731 | −13 |
 | `CS61C 150 WHLR` | 739 | 9 | 1 | 729 | −15 |
+| `WHLR 150` (61BC) | 739 | 9 | 1 | 729 | −15 |
 | `61A 150 WHLR` | 739 | 27 | 0 | 712 | −32 |
 
-For a general-purpose room definition, **`D100 150 WHLR`** is the one to reach for: real Wheeler seat
-numbers, the cleanest geometry, and no course-specific reservations. `61AMT2`'s higher assignable
-count comes only from having zero reserved seats, not from more chairs.
+`61AMT2`'s higher assignable count comes only from having zero reserved seats, not from more chairs —
+which is why the [recommendation](#recommendation) is `D100` rather than the top row of this table.
 
 ## Checking against the official floor plan
 
@@ -218,19 +341,73 @@ Details worth recording:
   in rows B–H, converging by row I. The measured arcs show the same thing.
 - **The 15/16 alternation is not a length difference.** Every centre row measures ≈131 px; the
   alternating 15/16 comes from row-to-row stagger, not from rows being different widths.
-- **The plan cannot tell the five tabs apart.** At the resolution the drawing offers, all five have
-  identical geometry. They differ only in numbering, row labelling and layout columns, none of which
-  a floor plan encodes. It does, however, support the Wheeler-numbered tabs as the faithful
-  transcription.
+- **The plan cannot tell the six definitions apart.** At the resolution the drawing offers, all six
+  have identical geometry. They differ only in numbering, row labelling and layout columns, none of
+  which a floor plan encodes. It does, however, support the Wheeler-numbered definitions as the
+  faithful transcription.
+
+## Room label standardisation
+
+Wheeler 150 is not a special case. Room labels are inconsistent throughout both master workbooks, in
+three separate ways:
+
+- **Order.** `120 LATIMER` and `159 MULF` put the room first; `DWIN 155` and `HGYM 220` put the
+  building first. `VLSB 2040` and `2050 VLSB` do both, in the same workbook.
+- **Spacing and spelling.** `WURS102`, `HMMB390`, `CORY277`, `DWIN155` have no space. `DAVS 534` vs
+  `DAVIS 534`. `100 GPB` vs `GPBB 100`. `LATI 120` vs `120 LATIMER`.
+- **The whole-room layout column inside each tab.** Tab `105 NGAT` carries a column called
+  `105NorthGate`; `Evans 10` carries `10Evans` in one book and `EVAN10` in the other; `1 PMTL`
+  carries `Pimentel 1`; `DWIN 155` carries `155Dwinelle`. These names are not cosmetic — the app
+  shows them to staff as selectable layouts.
+
+[Exam_Rooms_Master_standard_labels.xlsx](https://raw.githubusercontent.com/wiki/berkeley-cdss/seating/files/Exam_Rooms_Master_standard_labels.xlsx)
+applies one rule to all of it:
+
+```
+<BUILDING> <ROOM> [<VARIANT>]        e.g.  WHLR 150,  DWIN 155,  VLSB 2060 D8
+```
+
+Uppercase, single spaces, letters and digits only — the same character set the tabs already use, so
+nothing breaks the Google Sheets range the app passes through unquoted
+([`server/services/google/__init__.py`](https://github.com/berkeley-cdss/seating/blob/main/server/services/google/__init__.py)).
+It covers **77 room tabs**, renames **65 whole-room layout columns** to match their tab, and carries
+a `Crosswalk` sheet with every old → new name. No seat row was edited; all 77 tabs round-trip
+cell-for-cell against their source.
+
+Under this rule the six Wheeler definitions become `WHLR 150 D100`, `WHLR 150 CS61C`,
+`WHLR 150 61BC`, `WHLR 150 61A`, `WHLR 150 61A MT2` and `WHLR 150 DO NOT USE` — which is the first
+time they sort next to each other. The bare name `WHLR 150` is deliberately left free for the
+consolidated room.
+
+> **Rename in place rather than importing this file.** It carries values only. Cell comments are not
+> preserved, and several are live operational notes — *"wobbly table, don't use"* (apollo.loh@,
+> 7/8/25), *"missing table"* (9/15/25), *"This seating chart is 100% wrong"* on Barker 101 (9/19/25).
+> Use the `Crosswalk` sheet against the live Google Sheet and keep the comments.
+
+Two things the file reports but does **not** change, because they are layout-naming decisions rather
+than room labels:
+
+- **24 distinct alternate-seating column names** are in use across the two workbooks —
+  `AlternateSeating` (53 tabs), `AlternateSeating1` (51), `AlternateSeating2` (21), `Alt2`, `Alt3`,
+  `AlternateSeating61C`, `CS61CFinalAltSeating`, and fifteen more pinned to particular terms. Many
+  tabs use `AlternateSeating` and `AlternateSeating1` for the same thing.
+- **Neither workbook has migrated** to the `alt-seating-columns` / `alt-seating-diagonal` names the
+  `DIRECTIONS` tab called for on 2026-04-01. The `Editing Index` already records the intent:
+  *ALL ROOMS · 2025-04-01 · ball@ · "standardize names for seating layouts."*
+
+The `Layout columns` sheet lists every layout column in every room with its seat count and a
+suggested name.
 
 ## Downloads
 
 | File | What it is |
 | --- | --- |
-| [WHLR_150_layouts.xlsx](https://raw.githubusercontent.com/wiki/berkeley-cdss/seating/files/WHLR_150_layouts.xlsx) | 12-sheet workbook: `README`, `Summary`, `Capacity vs 744`, `Mode summary`, `Seat comparison` (739 rows aligned across all five tabs), `Mode membership`, `Image parse`, plus verbatim copies of all five Wheeler tabs |
-| [whlr150_layouts_overview.png](images/whlr150_layouts_overview.png) | the five room tabs side by side |
-| [whlr150_layouts_gallery.png](images/whlr150_layouts_gallery.png) | every seating pattern defined across the five tabs |
-| [whlr150_disagreements.png](images/whlr150_disagreements.png) | where the tabs disagree about the same seat |
+| [Exam_Rooms_Master_standard_labels.xlsx](https://raw.githubusercontent.com/wiki/berkeley-cdss/seating/files/Exam_Rooms_Master_standard_labels.xlsx) | all 77 rooms from both masters under one naming rule, with `Crosswalk`, `Room label standard` and `Layout columns` sheets |
+| [WHLR_150_layouts.xlsx](https://raw.githubusercontent.com/wiki/berkeley-cdss/seating/files/WHLR_150_layouts.xlsx) | 13-sheet workbook: `README`, `Summary`, `Capacity vs 744`, `Mode summary`, `Seat comparison` (739 rows aligned across all six definitions), `Mode membership`, `Image parse`, plus verbatim copies of all six Wheeler tabs |
+| [whlr150_seat_numbering.png](images/whlr150_seat_numbering.png) | all six definitions with the first and last seat number of every block |
+| [whlr150_layouts_overview.png](images/whlr150_layouts_overview.png) | the five 2026-master tabs side by side |
+| [whlr150_layouts_gallery.png](images/whlr150_layouts_gallery.png) | every distinct seating pattern the definitions offer |
+| [whlr150_disagreements.png](images/whlr150_disagreements.png) | where the six definitions disagree about the same seat |
 | [whlr150_floorplan_parse.png](images/whlr150_floorplan_parse.png) | the parse overlaid on the official plan |
 | [whlr150_floorplan_vs_sheet.png](images/whlr150_floorplan_vs_sheet.png) | measured arcs vs spreadsheet counts |
 | [whlr150_official_floorplan.jpeg](images/whlr150_official_floorplan.jpeg) | the official plan this was checked against |
@@ -241,10 +418,18 @@ characters included, so they can be re-imported as rooms.
 ## Housekeeping for whoever maintains the master sheet
 
 - The `DIRECTIONS` tab says that as of **2026-04-01** layouts should be renamed
-  `alt-seating-columns` / `alt-seating-diagonal`. **None of the five Wheeler tabs have been
-  migrated** — they still carry the old names.
+  `alt-seating-columns` / `alt-seating-diagonal`. **None of the six Wheeler definitions have been
+  migrated** — and neither has any other room in either workbook.
 - `Editing Index` records "150 Wheeler" as last edited **2022-09-11**.
 - `61A`'s `AlternateSeating1` duplicates its `AlternateSeating` exactly and could be dropped.
+- The CS61BC master holds a second copy of the 61C Wheeler map that has already drifted from the one
+  in the 2026 master by one cell (seat A107's `Table`). It also holds its own copies of **31 other
+  rooms whose content differs** from the 2026 master's (2 more are identical), plus **14 rooms the
+  2026 master does not have at all** — Soda 271/273/275/277/330/405, Etch 3107/3109, Stanley 106,
+  Cory 277, Birge 50 among them. See the `Crosswalk` sheet for what each one adds.
+- `ANTHRO 160` and `AAAPB 160` both carry a whole-room column called `Anthro160` but list different
+  seats (141 rows vs 138). Somebody should confirm whether these are one room or two.
+- `61AAAPB160` in the 2026 master and `AAAPB160` in the CS61BC master are byte-identical.
 - `CS61C`'s `Alt3`, `AlternateSeating3_61CFA24MT` and `CS61C_SP26_ALT3` are three names for one set
   of seats, as are `CS61C_SU25_ALT2` and `CS61C_SP26_MT`.
 - The zero-width non-joiners in `CS61C`'s row labels are invisible in the sheet and in exported seat
@@ -257,12 +442,18 @@ characters included, so they can be re-imported as rooms.
 - Tab data was read straight from `2026_Exam_Rooms_Master.xlsx` and pushed through the app's own
   `prepare_seat()` in `server/services/core/room.py`, so the reported coordinates and attributes are
   what the app actually produces on import, not a re-implementation.
-- Seat positions are compared across tabs by sheet order, which is valid because all five tabs share
+- Seat positions are compared across definitions by sheet order, which is valid because all six share
   the same 739-row ordering (verified by identical per-row-letter counts).
 - The floor plan parse: binarise → strip line-work by local ink density → grid-search the centre of
   curvature → polar resample → detect row bands radially → measure per-block arc length → fit one
   global seat pitch. Wheelchair symbols were located by rotation-invariant normalised
   cross-correlation and confirmed by eye; table blocks by connected components of solid dark ink.
+- Seating blocks are found from the two widest gaps in each definition's set of `x` values, which is
+  what makes the first/last seat numbers per block comparable across definitions that use different
+  aisle widths.
+- Edit dates come from each workbook's `Editing Index` tab and from cell comments. Both files are
+  Google Sheets exports and carry no document-level modification metadata, so the export timestamp
+  says nothing about when the content was last touched.
 - Counts derived from the plan are good to about ±1 seat per row. Structural claims (20 rows,
   3 blocks, 2 aisles, furniture positions) are exact.
 
@@ -284,7 +475,7 @@ This page was produced from the following requests.
 *Attachments: the official floor plan image, and `2026_Exam_Rooms_Master.xlsx`.*
 
 Produced the workbook, the three spreadsheet figures, the semantic summary of the differences, and
-the 744 / 739 / 730 reconciliation — everything above from *The five room tabs* through
+the 744 / 739 / 730 reconciliation — everything above from *The six room definitions* through
 *Capacity: 744, 739 and 730*.
 
 **2 — follow-up**
@@ -301,7 +492,28 @@ Produced the floor-plan parse and the row-by-row comparison against the spreadsh
 
 This page.
 
+**4 — follow-up**
+
+> Here's a 61ABC layout map (uploaded) How does this compare to the other seat maps?
+>
+> Can you render the seating layouts with the first/last seat number in each section shown.
+>
+> This was last edited this year. Can you please give a recommendation for which to use. Ignore the
+> ZWJ differences in seat names, this is a hack for better presentation in the seating tool we should
+> fix separately.
+>
+> Update the GitHub wiki page when you are done.
+>
+> Also upload a "new" excel file which standardized the room labels for all rooms.
+
+*Attachment: `CS61BC_Exam_Rooms_Master.xlsx`.*
+
+Added the sixth definition throughout, the
+[seat numbering comparison](#seat-numbering-side-by-side), the
+[recommendation](#recommendation), and
+[room label standardisation](#room-label-standardisation).
+
 ---
 
-*Compiled by Claude Opus 5 for @cycomachead. Source data: `2026_Exam_Rooms_Master.xlsx` and the
-official Wheeler Hall Auditorium floor plan.*
+*Compiled by Claude Opus 5 for @cycomachead. Source data: `2026_Exam_Rooms_Master.xlsx`,
+`CS61BC_Exam_Rooms_Master.xlsx` and the official Wheeler Hall Auditorium floor plan.*
