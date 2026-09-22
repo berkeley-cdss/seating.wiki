@@ -28,6 +28,7 @@ which layouts they offer.
 - [Capacity: 744, 739 and 730](#capacity-744-739-and-730)
 - [Checking against the official floor plan](#checking-against-the-official-floor-plan)
 - [Room label standardisation](#room-label-standardisation)
+- [Layout and attribute names](#layout-and-attribute-names)
 - [Downloads](#downloads)
 - [Housekeeping for whoever maintains the master sheet](#housekeeping-for-whoever-maintains-the-master-sheet)
 - [Method and reproducibility](#method-and-reproducibility)
@@ -387,16 +388,197 @@ consolidated room.
 Two things the file reports but does **not** change, because they are layout-naming decisions rather
 than room labels:
 
-- **24 distinct alternate-seating column names** are in use across the two workbooks —
-  `AlternateSeating` (53 tabs), `AlternateSeating1` (51), `AlternateSeating2` (21), `Alt2`, `Alt3`,
-  `AlternateSeating61C`, `CS61CFinalAltSeating`, and fifteen more pinned to particular terms. Many
-  tabs use `AlternateSeating` and `AlternateSeating1` for the same thing.
+- **26 distinct alternate-seating column names** are in use across the two workbooks for what are
+  really three plans — `AlternateSeating` (53 tabs), `AlternateSeating1` (51), `AlternateSeating2`
+  (21), `2/3 Seating` (63), `Alt2`, `Alt3` and twenty more. See
+  [Layout and attribute names](#layout-and-attribute-names) for the full census and for what a safe
+  rename involves.
 - **Neither workbook has migrated** to the `alt-seating-columns` / `alt-seating-diagonal` names the
   `DIRECTIONS` tab called for on 2026-04-01. The `Editing Index` already records the intent:
   *ALL ROOMS · 2025-04-01 · ball@ · "standardize names for seating layouts."*
 
 The `Layout columns` sheet lists every layout column in every room with its seat count and a
-suggested name.
+suggested name; [Layout and attribute names](#layout-and-attribute-names) works through the rename.
+
+## Layout and attribute names
+
+Everything in this section is workbook-wide, not Wheeler-specific. It covers all **110 room tabs**
+across the two masters.
+
+### The importer does not distinguish layouts from attributes
+
+Worth saying first, because it changes what a rename can break. `prepare_seat` pops `row`, `seat`,
+`x`, `y` and `count`, and turns **every remaining column** into a seat attribute:
+
+```python
+seat.attributes = {k.lower() for k, v in row.items() if v.lower() == 'true'}
+```
+
+There is no list of known attribute names in the importer. The attribute-vs-layout split described on
+[Seating Layout Preview](Seating-Layout-Preview) is a naming convention and a grouping in that page's
+UI; `server/services/core/layout_preview.py` is not on `main` yet. So today the split is a matter of
+discipline, not enforcement — which is why the census below finds attributes spelled two ways and
+layouts doing the job of attributes.
+
+### Census across all 110 room tabs
+
+127 distinct column names. Splitting them by the documented convention:
+
+| Kind | Distinct names | Uses |
+| --- | --- | --- |
+| Structural (`row`, `seat`, `x`, `y`) | 4 | 440 |
+| Documented seat attributes | 11 | 843 |
+| Everything else — layouts | 112 | 391 |
+
+The attributes, by how many tabs use them:
+
+| Attribute | Tabs | Attribute | Tabs |
+| --- | --- | --- | --- |
+| `lefty`, `righty`, `aisle`, `front`, `back`, `broken` | 105 each | `walkingrow` | 6 |
+| `reserved` | 104 | `center` | 2 |
+| `table` | 100 | | |
+
+So eight attributes are effectively universal and three are nearly unused. Nothing else in the
+documented list (`damaged`, `unusable`, `corner`, `window`, `power`, `movable`, `restricted`, `dsp`)
+appears anywhere in either workbook.
+
+The 112 "layout" names are dominated by two groups:
+
+- **65 whole-room columns** named after their own room — `105NorthGate`, `10Evans`, `1Pimentel`,
+  `155Dwinelle`, `2060VLSB`, `Anthro160`. These are renamed to match their tab by
+  [the standardised workbook](#room-label-standardisation).
+- **26 names for what are really three seating plans** — see below.
+
+The rest is drift worth cleaning up:
+
+| Column | Tabs | What it is |
+| --- | --- | --- |
+| `Row ID`, `Raw Row` | 5, 3 | helper columns; the app reads them as layouts selecting 0 seats |
+| `Broken_OLD` / `Broken_old` | 2 | superseded `broken` data, two spellings of one name |
+| `Undesirable` / `Undesireable` | 1 each | meant as an attribute, misspelled in one tab, so they are two different layouts |
+| `Incomplete`, `47C` | 4, 4 | undocumented |
+
+### The alternate-seating family
+
+26 distinct column names describe three plans. Density is the share of the room the plan uses:
+
+| Plan | Median density | Names in use | Tabs |
+| --- | --- | --- | --- |
+| Columns — every other seat | **50%** | `AlternateSeating`, `AlternateSeating1`, `Alt2`, `CS61C_ALT2`, `AlternateSeating61C` | 104 |
+| Diagonal / checkerboard | **33%** | `AlternateSeating2`, `Alt3` | 23 |
+| Two-thirds — every 3rd seat empty | **69%** | `2/3 Seating`, `TwoThirds` | 64 |
+
+Plus fifteen more pinned to a past term (`AlternateSeating2_61CFA24MT`, `CS61C_SU25_ALT2`,
+`AlternateSeating3_61CSU24Final`, …).
+
+> ⚠️ **The digit suffix means opposite things in the two families.** `AlternateSeating2` is the
+> 33% diagonal plan. `Alt2` is the 50% columns plan. Anyone renaming mechanically by suffix will
+> swap them.
+
+### Can `AlternateSeating` be renamed to `Alternate-Columns` everywhere?
+
+Yes, and the app will not object — but not as a blind find-and-replace. Four things get in the way.
+
+**1. Eight tabs carry both `AlternateSeating` and `AlternateSeating1`.** In four they are the same
+seats, in four they are not:
+
+| Tab | `AlternateSeating` | `AlternateSeating1` | Overlap |
+| --- | --- | --- | --- |
+| `1 PMTL` | 265 (50%) | 255 (48%) | 18 — two genuinely different plans |
+| `2050 VLSB` | 215 (52%) | 191 (47%) | **0 — completely disjoint** |
+| `D8 Pim1` | 266 (51%) | 267 (51%) | 266 — differ by one seat |
+| `STAN 105` | 141 (48%) | **0** | dead column |
+| `Evans 60`, `120 LATIMER`, `2060 VLSB`, `61A 150 WHLR` | — | — | identical, safe to merge |
+
+Renaming both to the same thing produces a duplicate header, and the Google import rejects that
+outright: *"Headers must be unique"*. The CSV import path does **not** check, and would silently keep
+only one.
+
+**2. `AlternateSeating` does not always mean half the room in columns.** Its density ranges from 41%
+to 100% across the 53 tabs that use it. On `RSF61A`, `Soda 430` and `Soda 380` it selects **every
+seat in the room**. Renaming those to `Alternate-Columns` would be actively wrong. Eighteen
+alternate-seating columns across the two books are either empty (11) or whole-room (5).
+
+**3. Existing student preferences break.** `wants` and `avoids` store the lowercased attribute string
+on the student row. Re-import a room under a new column name and a student who wanted
+`alternateseating` now matches no seat at all, so assignment fails with `NotEnoughSeatError` rather
+than degrading. Any roster column with the old name has to be renamed in the same change.
+
+**4. Pick one house name.** The `DIRECTIONS` tab already commits to `alt-seating-columns` /
+`alt-seating-diagonal` as of 2026-04-01. `Alternate-Columns` is a third convention. Either update
+`DIRECTIONS` or use the name it already specifies — the cost of having both is another census like
+this one in two years.
+
+Suggested order of work: fix the four tabs where the two columns disagree, delete the eleven empty
+columns, re-check the five whole-room ones, then rename in one pass across the 96 tabs that use
+either name.
+
+### Renaming `2/3 Seating`
+
+`2/3 Seating` is on 63 tabs and `TwoThirds` on one; both mean the same plan. The current name has two
+problems beyond the inconsistency:
+
+- It **starts with a digit**. The Google import gate is `re.match(r'[a-z0-9]+', header)`, which only
+  tests the first character, so `2/3 seating` passes — but the name is one edit away from failing,
+  and it sorts away from the rest of the family.
+- **`2/3` date-coerces in a spreadsheet.** The full header `2/3 Seating` stays text, but a student
+  roster needs a column whose header matches the attribute exactly, and anyone shortening it to `2/3`
+  gets 3 February.
+
+Rename it to **`alt-seating-two-thirds`**, completing the family the `DIRECTIONS` tab started:
+
+| Plan | Name |
+| --- | --- |
+| 50%, columns | `alt-seating-columns` |
+| 33%, diagonal | `alt-seating-diagonal` |
+| 69%, every 3rd seat empty | `alt-seating-two-thirds` |
+
+If you prefer your `Alternate-Columns` styling, the equivalents are `Alternate-Columns`,
+`Alternate-Diagonal`, `Alternate-TwoThirds` — consistent, but then `DIRECTIONS` needs updating too.
+For term-specific plans, keep the family name and add a suffix:
+`alt-seating-columns-61c-sp26`.
+
+### Rules for a layout name that will not cause bugs
+
+Verified against the code rather than inferred. **Hard constraints — these break things:**
+
+| Rule | Why | Where |
+| --- | --- | --- |
+| **No commas** | `StringSet` stores attribute sets as `','.join(...)` and reads them back with `.split(',')`. `alt seating, columns` round-trips as `{'alt seating', ' columns'}` — two attributes, one with a leading space | `server/models.py` |
+| **Must start with a letter or digit** | `re.match(r'[a-z0-9]+', h)` on the Google import path rejects `-alt-columns`, `_alt` and ` alt columns`. (The error text says *"Headers must consist of digits and numbers"*, which is misleading — only the first character is tested) | `server/services/google/__init__.py` |
+| **ASCII only** | the same gate rejects `Ålt` | as above |
+| **Unique within a tab after lowercasing** | the Google import raises *"Headers must be unique"*; the CSV path does not check and silently drops one | as above |
+| **Not `row`, `seat`, `x`, `y` or `count`** | popped as structural before attributes are read | `server/services/core/room.py` |
+| **Must not start with `room:`** | `is_room_attr()` treats any roster column starting with `room:` as a room preference | `server/services/core/student.py` |
+| **Must not be one of `SPECIAL_HEADERS`** — `email`, `name`, `bcourses id`, `canvas id`, `student id`, `emailed`, `seat id`, `assignment`, `session name`, `room name`, `seat name`, `public seat url` | a roster column with one of these names is silently dropped from preferences instead of becoming one | `server/services/core/student.py` |
+
+**Soft constraints — these work, but will bite:**
+
+- **Names are case-insensitive and stored lowercased.** `Alternate-Columns` and `alternate-columns`
+  are the same attribute. Never use case alone to distinguish two layouts.
+- **The name has to work as a student-roster column header too**, because preferences are columns
+  whose header equals the attribute name. Anything awkward to type twice is the wrong name.
+- **Avoid `room id`.** The CSV export writes it as a header, but `SPECIAL_HEADERS` omits it, so
+  re-importing an exported roster turns it into a student preference. That is a bug in the app worth
+  an issue, and a name to stay away from until it is fixed.
+- **Avoid `/` and `:`.** Both are accepted by the code, but `/` invites spreadsheet date coercion and
+  `:` is one namespace decision away from colliding with the `room:` prefix.
+- Display is safe: attribute names are rendered as Jinja-escaped text (`{{ attribute|upper }}`,
+  `{{ want }}`) and never reach an HTML attribute, an element id or a JavaScript string.
+
+**The safe shape**, which everything above reduces to:
+
+```
+lowercase ASCII letters and digits, hyphens, and spaces
+start with a letter
+no commas, no colons, no slashes
+```
+
+`alt-seating-columns`, `alt-seating-two-thirds`, `whlr 150`, `lefty` all satisfy it.
+
+> Separately: the movable-seat form field in `server/forms.py` takes a comma-separated list and its
+> own placeholder — `Righty, Aisle` — parses to `{'righty', ' aisle'}`. The space is not stripped, so
+> ` aisle` matches no seat. Worth a bug report independent of any renaming.
 
 ## Downloads
 
