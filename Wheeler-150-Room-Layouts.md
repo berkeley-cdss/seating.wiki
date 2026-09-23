@@ -29,6 +29,7 @@ which layouts they offer.
 - [Checking against the official floor plan](#checking-against-the-official-floor-plan)
 - [Room label standardisation](#room-label-standardisation)
 - [Layout and attribute names](#layout-and-attribute-names)
+- [What the alternate-seating layouts actually look like](#what-the-alternate-seating-layouts-actually-look-like)
 - [Downloads](#downloads)
 - [Housekeeping for whoever maintains the master sheet](#housekeeping-for-whoever-maintains-the-master-sheet)
 - [Method and reproducibility](#method-and-reproducibility)
@@ -579,6 +580,149 @@ no commas, no colons, no slashes
 > Separately: the movable-seat form field in `server/forms.py` takes a comma-separated list and its
 > own placeholder — `Righty, Aisle` — parses to `{'righty', ' aisle'}`. The space is not stripped, so
 > ` aisle` matches no seat. Worth a bug report independent of any renaming.
+
+## What the alternate-seating layouts actually look like
+
+The names say `AlternateSeating`, `Alt2`, `Alt3`, `2/3 Seating`. This section says what geometry each
+one actually produces, measured from the seat coordinates rather than from the name — **257
+room/layout pairs** across all 110 room tabs in both masters.
+
+![One example of every seating pattern found in the alternate-seating columns](images/alt_seating_patterns.png)
+
+### Method
+
+For each layout column, the enabled seats are run-length encoded along every row (within a block, so
+aisles are not counted as gaps) to get the **shape across a row**, and then compared against the next
+row back to get the **front-to-back relation**. That second measurement is normalised against the
+room's own stagger: it asks whether the enabled seat in the row behind is the one naturally nearest,
+or one seat further along. Without that normalisation a staggered auditorium reads as a checkerboard
+even when it is plainly in columns. Every distinct result was rendered and checked by eye.
+
+- **columns** — the enabled seat behind you is directly behind you; students sit one in front of another
+- **checkerboard** — the enabled seat behind you is offset by one seat, so enabled seats run on diagonals
+- **row bands** — whole rows enabled, whole rows empty
+
+### The headline: almost everything is columns
+
+| Front-to-back relation | Room/layout pairs |
+| --- | --- |
+| **columns** | 225 |
+| **checkerboard** (true diagonals) | 7 |
+| **mixed** — checkerboard in the side blocks, columns in the centre | 6 |
+| **row bands** | 3 |
+| whole room / empty | 16 |
+
+Broken down by the shape across a row:
+
+| Pattern | Pairs | Typical density | What it is |
+| --- | --- | --- | --- |
+| every other seat · columns | 135 | 50% | the standard half-capacity plan |
+| two seats on, one off · columns | 60 | ~70% | this is what `2/3 Seating` is, in 56 of its 63 tabs |
+| every other seat · columns · every 3rd row empty | 15 | ~33% | the `*_ALT3` family outside Wheeler |
+| every other seat · mixed checkerboard/columns · every 3rd row empty | 6 | 34% | `Alt3` in Wheeler 150 only |
+| every other seat · checkerboard | 5 | ~50% | the genuine diagonals |
+| every third seat · columns | 2 | 33% | RSF Field House, one student per table |
+| whole rows used · row bands | 3 | varies | `AlternateSeating_61CFA23Final`, `AlternateSeating1` on PMTL 1 |
+
+### The naming is not just inconsistent — it is wrong
+
+> ⚠️ The `DIRECTIONS` tab states: *"alternateseating2 if present is a 'checkerboard' style layout."*
+> **Not one tab carrying `AlternateSeating2` produces a checkerboard.** Of the 21 tabs that have the
+> column, 19 have seat data: every-other-seat columns on 10 of them, every-third-seat columns on the
+> two RSF Field House tabs, empty on 5, the whole room on `ONLINE 100`, and solid runs on `STAN 105`.
+> The remaining two are the blank `SAMPLE 100` template sheets.
+
+The seven layouts that really are checkerboards are elsewhere entirely:
+
+| Room | Column | Seats | Pattern |
+| --- | --- | --- | --- |
+| `SODA 271`, `SODA 273`, `SODA 275`, `SODA 330` | `Alt2` | ~50% | every other seat, checkerboard |
+| `WEILL 101` | `AlternateSeating1` | 45 of 87 | every other seat, checkerboard |
+| `SODA 277` | `Alt2` | 15 of 30 | checkerboard, one seat at a time, never two adjacent |
+| `MULF 159 61BC` | `AlternateSeating3_61CFA25MT` | 46 of 142 | checkerboard, 4 of 11 rows empty |
+
+And the six **mixed** cases are all Wheeler 150 — `Alt3`, `AlternateSeating3_61CFA24MT` and
+`CS61C_SP26_ALT3` on `WHLR 150 CS61C` and `WHLR 150 61BC`. In those, the left and right blocks are
+checkerboards while the centre block is columns. That is not a mistake in the data; Wheeler's centre
+block staggers its rows by half a seat and the side blocks do not, so the same rule produces two
+different geometries. It does mean the layout cannot be described in one word.
+
+### What `2/3 Seating` actually does
+
+Two seats enabled, one empty, repeating — in columns. That holds on 58 of the 63 tabs that carry it
+(56 cleanly, plus `LEWIS 100` and `WURS 102` which also skip a row). The exceptions:
+**`PHYSICS 2` and `PHYSICS 3` use every other seat instead** — the half-capacity plan under a
+two-thirds name, which will seat a third fewer students than staff expect. Three more —
+`BECHTEL 210`, `HMMB 390`, `PLACEHOLDER 101` — have the column but it selects nothing.
+
+So the rename proposed in [Layout and attribute names](#layout-and-attribute-names) holds up against
+the geometry, with one correction: **`alt-seating-diagonal` is the wrong target name for
+`AlternateSeating2`**, because that column is not diagonal anywhere. Name by what the column does:
+
+| New name | Shape | Absorbs |
+| --- | --- | --- |
+| `alt-seating-columns` | every other seat, columns | `AlternateSeating`, `AlternateSeating1`, `AlternateSeating2` on most tabs, `Alt2` on Wheeler |
+| `alt-seating-two-thirds` | two on, one off, columns | `2/3 Seating`, `TwoThirds` |
+| `alt-seating-columns-skip-rows` | every other seat, every 3rd row empty | the `*_ALT3` family outside Wheeler |
+| `alt-seating-diagonal` | true checkerboard | `Alt2` on the Soda rooms, `AlternateSeating1` on `WEILL 101` |
+| `alt-seating-one-per-table` | every third seat | `AlternateSeating2` on the two RSF Field House tabs |
+
+Per-room detail for all 257 pairs is on the `Layout patterns` sheet of
+[the standardised workbook](#downloads).
+
+### Every column used on fewer than 20 tabs
+
+111 of the 123 column names in the two workbooks appear on fewer than 20 tabs. Only twelve are on 20
+or more: `lefty`, `righty`, `aisle`, `front`, `back`, `broken` (105 each), `reserved` (104),
+`table` (100), `2/3 seating` (63), `alternateseating` (53), `alternateseating1` (51) and
+`alternateseating2` (21).
+
+The rest, with the rooms they appear on — room names are the standardised ones:
+
+| Column | Kind | Tabs | Appears on |
+| --- | --- | --- | --- |
+| `Alt2` | layout | 7 | SODA 271, SODA 273, SODA 275, SODA 277, SODA 330, WHLR 150 61BC, WHLR 150 CS61C |
+| `AlternateSeating61C` | layout | 7 | ANTHRO 160 61BC, BIRGE 50, EVANS 10 61BC, PMTL 1 61BC, SOCS 170 61BC, SODA 405, WHLR 204 61BC |
+| `AlternateSeating2_61CFA25MT` | layout | 6 | EVANS 10 61BC, GPBB 100 61BC, LATI 120 61BC, MULF 159 61BC, VLSB 2040 61BC, VLSB 2050 61BC |
+| `AlternateSeating3_61CFA25MT` | layout | 6 | EVANS 10 61BC, GPBB 100 61BC, LATI 120 61BC, MULF 159 61BC, VLSB 2040 61BC, VLSB 2050 61BC |
+| `WalkingRow` | **attribute** | 6 | RSF FH, RSF FH 61BC, WHLR 150 61A, WHLR 150 61A MT2, WHLR 150 D100, WHLR 150 DO NOT USE |
+| `Alt3` | layout | 5 | LKS 245 61BC, PMTL 1 61BC, VLSB 2050 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `AlternateSeating2_61CFA24MT` | layout | 5 | DWIN 145 61BC, HFAX A1 61BC, PMTL 1 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `Row ID` | layout (helper) | 5 | SODA 271, SODA 273, SODA 275, SODA 277, SODA 330 |
+| `150Wheeler` | layout (whole room) | 4 | WHLR 150 61A, WHLR 150 61A MT2, WHLR 150 D100, WHLR 150 DO NOT USE |
+| `2060VLSB` | layout (whole room) | 4 | VLSB 2060, VLSB 2060 61BC, VLSB 2060 D8, VLSB 2060 D8 61BC |
+| `47C` | layout | 4 | VLSB 2040 61BC, VLSB 2060 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `AlternateSeating2_61CSP24MT` | layout | 4 | HFAX A1 61BC, VLSB 2040 61BC, VLSB 2050 61BC, VLSB 2060 61BC |
+| `AlternateSeating3_61CSU24Final` | layout | 4 | EVANS 10 61BC, HMMB 390 61BC, LATI 120 61BC, LEWIS 100 61BC |
+| `AlternateSeating_61CFA23Final` | layout | 4 | DAVIS 534 61BC, MCCONE 141 61BC, PMTL 1 61BC, TAN 180 61BC |
+| `Incomplete` | layout | 4 | HFAX A1 61BC, LEWIS 100 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `1Pimentel` | layout (whole room) | 3 | PMTL 1, PMTL 1 D8, PMTL 1 D8 61BC |
+| `AlternateSeating2_61CSP24FINAL` | layout | 3 | ANTHRO 160 61BC, CORY 277, STAN 106 |
+| `AlternateSeating3_61CFA24MT` | layout | 3 | DWIN 145 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `Anthro160` | layout (whole room) | 3 | AAAPB 160, AAAPB 160 61A, ANTHRO 160 |
+| `CS61C_SP26_MT` | layout | 3 | ANTHRO 160 61BC, WHLR 150 61BC, WHLR 150 CS61C |
+| `CS61CFinalAltSeating` | layout | 3 | HFAX A1 61BC, LKS 245 61BC, VLSB 2050 61BC |
+| `Raw Row` | layout (helper) | 3 | CORY 277, WHLR 150 61BC, WHLR 150 CS61C |
+| `RSF` | layout (whole room) | 3 | RSF, RSF 61A, RSF 61BC |
+| `VLSB` | layout (whole room) | 3 | VLSB 2040 61BC, VLSB 2050 61BC, VLSB 2060 61BC |
+| `Center` | **attribute** | 2 | PMTL 1, PMTL 1 61BC |
+| `Broken_OLD` / `Broken_old` | layout (stale) | 2 | DWIN 145 61BC, DWIN 155 61BC |
+| `AlternateSeating2_61CFA23MT` | layout | 2 | DWIN 155 61BC, PMTL 1 61BC |
+| `AlternateSeating3_61CSU24MT` | layout | 2 | DWIN 155 FILLED, PMTL 1 61BC |
+| `CS61C_ALT2` | layout | 2 | PMTL 1 61BC, VLSB 2040 61BC |
+| `CS61C_SP25_ALT3` | layout | 2 | DWIN 155 61BC, VLSB 2040 61BC |
+| `CS61C_SP26_ALT3`, `CS61C_SU25_ALT2` | layout | 2 each | WHLR 150 61BC, WHLR 150 CS61C |
+| `100Sample`, `101MOFF`, `102MOFF`, `105NorthGate`, `10Evans`, `145Dwinelle`, `170SOCS`, `180TAN`, `1LeConte`, `204WHLR`, `20SOCS`, `HGYM220`, `RSFFH`, `WHLR 150` | layout (whole room) | 2 each | the two copies of that room, one per workbook |
+| `Undesirable` | layout | 2 | CORY 277, DWIN 155 61BC |
+| `Undesireable` *(typo of the above)* | layout | 1 | DWIN 145 61BC |
+| `TwoThirds` | layout | 1 | RSF FH 61BC |
+| `AlternateSeating3_61CSU23MT`, `AlternateSeatingCS61CSU25MT`, `AlternateSeating_61CSPFinal` | layout | 1 each | PMTL 1 61BC, LKS 245 61BC, VLSB 2060 61BC |
+
+The remaining single-tab entries are all whole-room columns named after their own room
+(`100GPBB`, `120Latimer`, `141MCCN`, `155Dwinelle`, `159Mulford`, `2040VLSB`, `2050VLSB`, `222WHLR`,
+`237HGYM`, `245LKS`, and so on) — one per room, already renamed to match their tab in the
+standardised workbook. The complete list, including those, is on the **`Column index`** sheet, which
+carries every column name, its kind, its tab count and the full list of tabs.
 
 ## Downloads
 
