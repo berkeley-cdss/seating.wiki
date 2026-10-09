@@ -6,7 +6,7 @@
 
 One stop solution to manage and access exam seating assignments of all your Berkeley courses, for course staff and students.
 
-Check out our [presentation slidedeck](https://docs.google.com/presentation/d/1DMcr_h03K3gDNZg8xlpoyTirbKfsCFBnyxQ37vO4a8E) for Berkeley Teaching & Learning Conference 2024.
+Check out our [presentation slidedeck](https://docs.google.com/presentation/d/1UHyHwxE06L7hX2fEE3_JUhLN5CMolUJt7WaZstIjMXA/edit?usp=sharing) for Berkeley Teaching & Learning Conference 2024.
 
 ## Introduction
 
