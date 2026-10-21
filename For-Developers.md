@@ -85,23 +85,37 @@ Local development should take place using https://ucberkeleysandbox.instructure.
 
 ### Google Sheet import functionality: GCP Service Account
 
-This is for Google Sheets API to bulk import rooms and students
+This is for the Google Sheets API, which the app uses to import rooms (from the master room sheet or a staff member's own sheet) and students (from a staff member's own sheet).
 
-Set up a GCP Project and [create a service account](https://cloud.google.com/iam/docs/service-account-overview) with the role `Project Editor`.
+A private sheet can only be read by an account it's shared with. Share every sheet the app reads with the app's service account as a **Viewer**.
 
-There are two ways to provide service account credentials to the app. In any case you will need to download the service account key as a JSON file from GCP Dashboard first, and set `GCP_SA_CRED_TYPE` to either `file` or `env`.
+The app picks its credentials with `GCP_SA_CRED_TYPE`:
 
-- Use credentials file
-  1. Download the service account key as a JSON file from GCP Dashboard and save it to root directory of the repo as `gcp-service-account-credentials.json`.
-  2. Set the environment variable `GCP_SA_CRED_TYPE` to `file`.
-  3. Set the environment variable `GCP_SA_CRED_FILE` to `gcp-service-account-credentials.json`.
-  4. You could of course use a different file path, but make sure you set the environment variable accordingly and never commit the file to version control. The default name of `gcp-service-account-credentials.json` is already in `.gitignore`.
-- Use environment variables
-  1. Sometimes, using a credentials file is not convenient, like with GitHub Actions and Heroku. You can also encode the content of the downloaded JSON file into a base64 string and supply it via an environment variable.
-  2. Download the service account key as a JSON file from GCP Dashboard.
-  3. Encode the content of the JSON file into a base64 string. `base64 -w 0 path/to/your/service-account-file.json`
-  4. Set the environment variable `GCP_SA_CRED_TYPE` to `env`.
-  5. Set the environment variable `GCP_SA_CRED_VALUE` to the base64 string you just obtained.
+| `GCP_SA_CRED_TYPE` | Signs in as | Also set | Use for |
+|---|---|---|---|
+| `runtime` | the account the app runs as; on Cloud Run, the service's own service account | nothing | deployments on GCP |
+| `file` | a service account key file | `GCP_SA_CRED_FILE` | local development |
+| `env` | a service account key, base64-encoded | `GCP_SA_CRED_VALUE` | Heroku only (phasing out) |
+
+#### Deployed on GCP (`runtime`)
+
+There's no key to store, leak, or rotate.
+
+| Environment | Runs as |
+|---|---|
+| staging (`seating-staging`) and PR previews | `seating-run@staging-cdss-web-apps.iam.gserviceaccount.com` |
+| production | its own runtime account (one per environment) |
+
+The Sheets API must be enabled in the project the account belongs to (e.g. `staging-cdss-web-apps`).
+
+#### Local development (`file`)
+
+1. In a GCP project you control, [create a service account](https://cloud.google.com/iam/docs/service-accounts-create) (no roles needed), enable the Sheets API, and download a JSON key for it.
+2. Save it in the repo's root as `gcp-service-account-credentials.json`, which is already in `.gitignore`. **Never commit a key.**
+3. Set `GCP_SA_CRED_TYPE=file` and `GCP_SA_CRED_FILE=gcp-service-account-credentials.json`.
+4. Share the sheets you test with that service account's email as a Viewer.
+
+The tests mock the Sheets client, so you don't need any of this to run them.
 
 ### Sending emails: An SMTP server
 
